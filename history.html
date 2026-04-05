@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>History</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Alert History</h2>
+
+  <div id="historyList"></div>
+
+  <button onclick="clearHistory()">Clear History</button>
+
+</div>
+
+<script>
+function loadHistory(){
+  let alerts = JSON.parse(localStorage.getItem("alerts")) || [];
+  let container = document.getElementById("historyList");
+
+  container.innerHTML = "";
+
+  alerts.forEach(alert => {
+    container.innerHTML += `
+      <div class="card">
+        <p><strong>${alert.type}</strong></p>
+        <span>Time: ${alert.time}</span><br>
+        <span>Location: ${alert.location}</span>
+      </div>
+    `;
+  });
+}
+
+function clearHistory(){
+  localStorage.removeItem("alerts");
+  loadHistory();
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

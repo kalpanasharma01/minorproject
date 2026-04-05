@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SOS</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+  <h3>Hi, Shruti! 👋</h3>
+
+  <!-- SOS BUTTON -->
+  <div class="sos-wrapper">
+    <div class="wave"></div>
+    <div class="wave"></div>
+
+    <div class="sos-btn" id="sosBtn" onclick="triggerSOS()">
+      SOS
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions-box">
+    <span>📞</span>
+    <span>📍</span>
+    <span>🎤</span>
+  </div>
+
+  <!-- CONTACTS -->
+  <div class="contacts">
+    <p>Emergency Contacts <span>+ Add more</span></p>
+    <div class="avatars">
+      <div>👩<p>Mom</p></div>
+      <div>👨<p>Dad</p></div>
+      <div>👩‍🦰<p>Ria</p></div>
+    </div>
+  </div>
+
+  <button class="history-btn" onclick="goHistory()">History <span id="badge">1</span></button>
+
+</div>
+
+<script>
+function triggerSOS(){
+  let btn = document.getElementById("sosBtn");
+  btn.innerText = "Alert Triggered";
+  btn.style.background = "#b91c1c";
+
+  document.querySelectorAll(".wave").forEach(w => {
+    w.classList.add("active");
+  });
+
+  // Save alert to localStorage
+  let alerts = JSON.parse(localStorage.getItem("alerts")) || [];
+  alerts.push({
+    type: "SOS Triggered",
+    time: new Date().toLocaleTimeString(),
+    location: "New Delhi"
+  });
+  localStorage.setItem("alerts", JSON.stringify(alerts));
+}
+
+function goHistory(){
+  window.location.href = "history.html";
+}
+</script>
+
+</body>
+</html>
